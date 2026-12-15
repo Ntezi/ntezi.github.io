@@ -60,7 +60,8 @@ export function WorkProvider({ children }: { children: ReactNode }) {
       });
       const target = document.getElementById(entry.anchor);
       target?.scrollIntoView();
-      target?.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true });
+      // Jobs and projects have a button to land on; everything else takes focus itself.
+      (target?.querySelector<HTMLElement>('[aria-expanded]') ?? target)?.focus({ preventScroll: true });
     },
     [selectWork],
   );

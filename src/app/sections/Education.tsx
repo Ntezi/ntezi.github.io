@@ -9,7 +9,7 @@ export function Education() {
     <Section id="education" title="Education">
       <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {education.map((entry) => (
-          <div key={entry.institution}>
+          <div key={entry.id} id={`education-${entry.id}`} tabIndex={-1} className="scroll-mt-32 min-[861px]:scroll-mt-20">
             <h3 className={heading}>{entry.institution}</h3>
             <p className={`mt-1 ${small}`}>{entry.degree}<br />{entry.period}<br />{entry.note}</p>
           </div>
@@ -24,7 +24,7 @@ export function Certifications() {
     <Section id="certifications" title="Licenses & certifications">
       <ul className="divide-y divide-slate-200 border-y border-slate-200">
         {certifications.map((cert) => (
-          <li key={cert.id} id={`cert-${cert.id}`} className="flex scroll-mt-32 justify-between gap-5 py-3 min-[861px]:scroll-mt-20">
+          <li key={cert.id} id={`cert-${cert.id}`} tabIndex={-1} className="flex scroll-mt-32 justify-between gap-5 py-3 min-[861px]:scroll-mt-20">
             <div>
               <h3 className={heading}>{cert.name}</h3>
               <p className={small}>{cert.issuer}, {cert.date}</p>

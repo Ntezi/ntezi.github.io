@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: profile.name,
     type: "website",
+    images: [{ url: "/assets/profile-img.jpg", width: 800, height: 800, alt: profile.name }],
   },
 };
 

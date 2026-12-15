@@ -17,7 +17,7 @@ export function Hero() {
           </div>
         </div>
         <figure className="order-first flex items-center gap-4 md:order-none md:block">
-          <img src="/assets/profile-img.jpg" alt={profile.name} width={480} height={560} fetchPriority="high" className="size-24 rounded-2xl object-cover md:aspect-[6/7] md:h-auto md:w-full" />
+          <img src="/assets/profile-img.jpg" alt={profile.name} width={800} height={800} fetchPriority="high" className="size-24 rounded-2xl object-cover md:aspect-[6/7] md:h-auto md:w-full" />
           <figcaption className="text-[15px] text-slate-400 md:mt-3">{profile.location}</figcaption>
         </figure>
       </div>

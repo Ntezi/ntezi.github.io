@@ -1,4 +1,5 @@
 export const foundryLearn = {
+  id: 'foundry-learn',
   title: 'Foundry Learn',
   href: 'https://ntezi.github.io/foundry-learn/',
   linkLabel: 'Open Foundry Learn',
@@ -16,6 +17,7 @@ export const foundryLearn = {
 };
 
 export const foundryPractice = {
+  id: 'foundry-practice',
   title: 'Foundry Practice',
   href: 'https://ntezi.github.io/foundry-practice/',
   linkLabel: 'Take a mock exam',

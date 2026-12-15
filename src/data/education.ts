@@ -1,4 +1,5 @@
 export type Education = {
+  id: string;
   degree: string;
   institution: string;
   period: string;
@@ -7,12 +8,14 @@ export type Education = {
 
 export const education: Education[] = [
   {
+    id: 'kobe',
     institution: 'Kobe Institute of Computing, Graduate School of Information Technology',
     degree: 'Master’s degree, Information Systems',
     period: 'Oct 2017 – Sep 2019, Kobe, Japan',
     note: 'Advanced networks, cloud software development, project management and systems architecture',
   },
   {
+    id: 'rwanda',
     institution: 'University of Rwanda, College of Science and Technology',
     degree: 'Bachelor of Science, Computer Engineering',
     period: '2010 – 2013, Kigali, Rwanda',
@@ -43,7 +46,7 @@ export const certifications: Certification[] = [
     date: 'Sep 2026',
     url: 'https://verify.skilljar.com/c/jpakwmr4qgyd',
   },
-  { id: 'ccna', name: 'Cisco Certified Network Associate (CCNA)', issuer: 'Cisco', date: 'May 2013' },
+  { id: 'ccna', name: 'Cisco Certified Network Associate (CCNA)', issuer: 'Cisco', date: 'earned May 2013' },
   { id: 'jlpt-n4', name: 'Japanese-Language Proficiency Test, N4', issuer: 'Japan Foundation', date: 'Aug 2019' },
 ];
 
