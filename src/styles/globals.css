@@ -1,6 +1,7 @@
 html { scroll-behavior: smooth; }
-section[id] { scroll-margin-top: 120px; }
-body { font-family: Arial, Helvetica, sans-serif; }
+section[id] { scroll-margin-top: 108px; }
+@media (min-width: 861px) { section[id] { scroll-margin-top: 62px; } }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
 :focus-visible { outline: 3px solid #0d9488; outline-offset: 4px; }
 .skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); z-index: 100; padding: 12px 20px; background: white; color: #0f172a; border-radius: 8px; }
 .skip-link:focus { transform: translateY(0); }

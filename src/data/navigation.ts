@@ -1,16 +1,18 @@
-export type NavItem = {
-  label: string;
-  href: string;
-  feature?: 'showResearch' | 'showServices' | 'showEducation' | 'showFullExperience';
-};
+import { site } from './site';
+
+export type NavItem = { label: string; id: string };
 
 export const navigation: NavItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services', feature: 'showServices' },
-  { label: 'Research', href: '#research', feature: 'showResearch' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Education', href: '#education', feature: 'showEducation' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Services', id: 'services' },
+  { label: 'Projects', id: 'projects' },
+  ...(site.features.showResearch ? [{ label: 'Research', id: 'research' }] : []),
+  { label: 'Education', id: 'education' },
+  { label: 'Certifications', id: 'certifications' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Publications', id: 'publications' },
+  { label: 'Languages', id: 'languages' },
+  { label: 'Featured', id: 'featured' },
+  { label: 'Contact', id: 'contact' },
 ];
