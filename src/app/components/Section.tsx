@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-11 min-[861px]:py-14">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="py-11 min-[861px]:py-14">
       <h2 id={`${id}-title`} className="mb-5 text-[28px] font-bold leading-tight tracking-tight">{title}</h2>
       {children}
     </section>

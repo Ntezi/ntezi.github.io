@@ -39,8 +39,9 @@ export function Experience() {
 function JobRow({ job }: { job: Job }) {
   const { topic, open, toggle, selectedWork, selectWork } = useWork();
   const isOpen = open.has(job.id);
-  const faded = topic !== null && !job.topics.includes(topic);
-  const work = job.work.find((item) => item.id === selectedWork(job.id)) ?? job.work[0];
+  // An open job is being read, so it never fades.
+  const faded = topic !== null && !job.topics.includes(topic) && !isOpen;
+  const selectedId = selectedWork(job.id);
 
   return (
     <div id={`job-${job.id}`} className={`scroll-mt-32 transition-opacity min-[861px]:scroll-mt-20 ${faded ? 'opacity-25' : ''}`}>
@@ -71,7 +72,7 @@ function JobRow({ job }: { job: Job }) {
                 <button
                   key={item.id}
                   type="button"
-                  aria-pressed={item.id === work.id}
+                  aria-pressed={item.id === selectedId}
                   onClick={() => selectWork(job.id, item.id)}
                   className="rounded-lg border border-slate-300 px-3 py-2 text-left leading-snug text-slate-600 hover:text-slate-900 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white sm:rounded-none sm:border-0 sm:border-l-2 sm:border-slate-200 sm:px-3.5 sm:font-normal sm:aria-pressed:border-slate-900 sm:aria-pressed:bg-transparent sm:aria-pressed:font-semibold sm:aria-pressed:text-slate-900"
                 >
@@ -81,11 +82,16 @@ function JobRow({ job }: { job: Job }) {
             </div>
           )}
           <div className={job.work.length > 1 ? 'sm:min-h-[170px]' : ''}>
-            <h4 className="mb-1.5 text-lg font-semibold leading-snug">{work.title}</h4>
-            <p>{work.body}</p>
-            {work.demo === 'payment' && <PaymentDemo />}
-            {work.tech.length > 0 && <p className="mt-3 text-[15px] text-slate-600">{work.tech.join(', ')}</p>}
-            {work.link && <a href={work.link.href} className={`mt-2 inline-block text-[15px] ${textLink}`}>{work.link.label}</a>}
+            {/* Every piece stays in the page, so search engines can read the ones not on screen. */}
+            {job.work.map((item) => (
+              <div key={item.id} hidden={item.id !== selectedId}>
+                <h4 className="mb-1.5 text-lg font-semibold leading-snug">{item.title}</h4>
+                <p>{item.body}</p>
+                {item.demo === 'payment' && item.id === selectedId && <PaymentDemo />}
+                {item.tech.length > 0 && <p className="mt-3 text-[15px] text-slate-600">{item.tech.join(', ')}</p>}
+                {item.link && <a href={item.link.href} className={`mt-2 inline-block text-[15px] ${textLink}`}>{item.link.label}</a>}
+              </div>
+            ))}
           </div>
         </div>
       </div>

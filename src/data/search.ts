@@ -1,4 +1,4 @@
-import { certifications } from './education';
+import { certifications, education, publication } from './education';
 import { jobs } from './experience';
 import { foundryLearn, foundryPractice } from './featured';
 import { projects } from './projects';
@@ -58,15 +58,47 @@ export const searchIndex: SearchEntry[] = [
       [],
     ),
   ),
+  ...education.map((item) =>
+    entry(
+      { key: `education/${item.id}`, title: item.degree, source: item.institution, detail: item.period, tech: [], anchor: `education-${item.id}` },
+      ['education', item.note],
+    ),
+  ),
+  entry(
+    { key: 'publication', title: publication.title, source: 'Publication', detail: '2019', tech: [], anchor: 'publications' },
+    [publication.venue, publication.summary],
+  ),
   ...[foundryLearn, foundryPractice].map((item) =>
-    entry({ key: item.href, title: item.title, source: 'Featured', detail: 'Website', tech: [], anchor: 'featured' }, [item.description]),
+    entry({ key: item.id, title: item.title, source: 'Featured', detail: 'Website', tech: [], anchor: item.id }, [item.description]),
   ),
 ];
 
+// Keeps names such as "c#", "node.js" and "asp.net" whole, without sentence full stops.
+const toWords = (text: string) =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}#+.]+/u)
+    .map((word) => word.replace(/^\.+|\.+$/g, ''))
+    .filter(Boolean);
+
+const indexedWords = new Map(searchIndex.map((e) => [e.key, toWords(e.text)]));
+const allWords = new Set([...indexedWords.values()].flat());
+const techWords = new Set(searchIndex.flatMap((e) => e.tech.flatMap(toWords)));
+
+/**
+ * Short words and technology names match whole words when they can, so "go" doesn't find "goes"
+ * and "java" doesn't find "javascript". Anything else matches from the start of a word.
+ */
+function matcher(query: string) {
+  const whole = allWords.has(query) && (query.length <= 3 || techWords.has(query));
+  return whole ? (word: string) => word === query : (word: string) => word.startsWith(query);
+}
+
 export function search(query: string): SearchEntry[] {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = toWords(query);
   if (words.join('').length < 2) return [];
-  return searchIndex.filter((e) => words.every((word) => e.text.includes(word)));
+  const matchers = words.map(matcher);
+  return searchIndex.filter((e) => matchers.every((matches) => indexedWords.get(e.key)!.some(matches)));
 }
 
 export const entriesForSkill = (skill: string) => searchIndex.filter((e) => e.tech.includes(skill));
