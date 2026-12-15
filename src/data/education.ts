@@ -1,84 +1,70 @@
 export type Education = {
   degree: string;
   institution: string;
-  location: string;
   period: string;
-  details?: string[];
+  note: string;
 };
 
 export const education: Education[] = [
   {
-    degree: 'Master of Science in Information Systems',
     institution: 'Kobe Institute of Computing, Graduate School of Information Technology',
-    location: 'Kobe, Japan',
-    period: 'Oct 2017 — Sep 2019',
-    details: [
-      'Advanced Information Network',
-      'Advanced Software Developments (Cloud Computing)',
-      'Information Network Special Experiments',
-      'Project Management',
-      'System Architecture Special Experiments',
-    ],
+    degree: 'Master’s degree, Information Systems',
+    period: 'Oct 2017 – Sep 2019, Kobe, Japan',
+    note: 'Advanced networks, cloud software development, project management and systems architecture',
   },
   {
-    degree: 'Bachelor of Science in Computer Engineering',
-    institution: 'University of Rwanda, College of Sciences and Technology (formerly KIST)',
-    location: 'Kigali, Rwanda',
-    period: 'Jan 2010 — Sep 2013',
+    institution: 'University of Rwanda, College of Science and Technology',
+    degree: 'Bachelor of Science, Computer Engineering',
+    period: '2010 – 2013, Kigali, Rwanda',
+    note: 'Formerly Kigali Institute of Science and Technology',
   },
 ];
 
 export type Certification = {
+  id: string;
   name: string;
   issuer: string;
-  year?: string;
+  date: string;
   url?: string;
 };
 
 export const certifications: Certification[] = [
   {
-    name: 'Palantir Foundry Aware',
+    id: 'foundry-developer',
+    name: 'Certified Palantir Foundry Application Developer Associate',
     issuer: 'Palantir Technologies',
-    year: 'Sep 2026',
+    date: 'Nov 2026',
+    url: 'https://verify.skilljar.com/c/sqo2eh84bsic',
+  },
+  {
+    id: 'foundry-aware',
+    name: 'Certified Palantir Foundry Aware Professional',
+    issuer: 'Palantir Technologies',
+    date: 'Sep 2026',
     url: 'https://verify.skilljar.com/c/jpakwmr4qgyd',
   },
-  {
-    name: 'African Business Education (ABE) Initiative — Master\'s Degree and Internship Program',
-    issuer: 'JICA / Japan Government',
-    year: '2017',
-  },
-  {
-    name: 'Japanese-Language Proficiency Test (JLPT) N4',
-    issuer: 'Japan Foundation',
-  },
-  {
-    name: 'Cisco Certified Network Associate (CCNA)',
-    issuer: 'Cisco',
-  },
+  { id: 'ccna', name: 'Cisco Certified Network Associate (CCNA)', issuer: 'Cisco', date: 'May 2013' },
+  { id: 'jlpt-n4', name: 'Japanese-Language Proficiency Test, N4', issuer: 'Japan Foundation', date: 'Aug 2019' },
 ];
 
-export type Publication = {
-  title: string;
-  venue: string;
-  year: string;
-  doi?: string;
-  url?: string;
+export const publication = {
+  title: 'The Impact of Sentiment Analysis on Social Media to Assess Customer Satisfaction: Case of Rwanda',
+  venue: '2019 IEEE 4th International Conference on Big Data Analytics (ICBDA), pp. 356–359',
+  summary: 'A concept for rating public and private services in Rwanda from what customers say on social media.',
+  url: 'https://doi.org/10.1109/ICBDA.2019.8713212',
 };
 
-export const publications: Publication[] = [
-  {
-    title: 'The Impact of Sentiment Analysis on Social Media to Assess Customer Satisfaction: The Case of Rwanda',
-    venue: '2019 IEEE 4th International Conference on Big Data Analytics (ICBDA), Suzhou, China — pp. 356–359',
-    year: '2019',
-    doi: '10.1109/ICBDA.2019.871321',
-    url: 'https://doi.org/10.1109/ICBDA.2019.871321',
-  },
+export const languages = [
+  'Kinyarwanda, native',
+  'English, full professional',
+  'French, professional working',
+  'Japanese, elementary (JLPT N4)',
 ];
 
-export const hobbies: string[] = [
-  'Learning New Things',
-  'Programming & Data Science',
-  'New Technologies',
-  'Movies',
-  'Traveling',
+export const organizations = [
+  'IEEE, since 2019',
+  'Internet Society (ISOC), since 2022',
+  'The Room, since 2022',
+  'Rwanda Software Association, since 2015',
+  'kLab, since 2014',
 ];

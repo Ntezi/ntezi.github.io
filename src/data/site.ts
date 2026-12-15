@@ -1,14 +1,10 @@
 export const site = {
-  title: 'Marius Ngaboyamahina — Senior Software & Forward Deployed Engineer',
+  title: 'Marius Ngaboyamahina — Software Engineer & Technical Lead',
   description:
-    'Marius Ngaboyamahina: senior software and forward deployed engineer based in Accra. 13+ years delivering financial systems, payment integrations, distributed services, and production AI solutions.',
+    'Marius Ngaboyamahina is a software engineer and technical lead based in Accra, building payment systems, data platforms and AI workflows. Explore the work job by job.',
   url: 'https://ntezi.github.io',
-  copyrightYear: new Date().getFullYear(),
   features: {
     showResearch: false,
-    showServices: true,
-    showFullExperience: true,
-    showEducation: true,
   },
 } as const;
 

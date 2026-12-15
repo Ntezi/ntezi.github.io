@@ -1,280 +1,316 @@
-export type Role = {
+export const topics = ['Payments', 'AI and data', 'Streaming', 'Hardware', 'Leadership'] as const;
+export type Topic = (typeof topics)[number];
+
+/** Years as decimals, e.g. 2023.42 = June 2023. `end: null` runs to the edge of the timeline. */
+export type Span = { start: number; end: number | null };
+
+export type WorkItem = {
+  id: string;
+  title: string;
+  body: string;
+  tech: string[];
+  demo?: 'payment';
+  link?: { href: string; label: string };
+};
+
+export type Job = {
   id: string;
   title: string;
   company: string;
-  relationship: string;
-  location: string;
+  context: string;
   period: string;
-  isCurrent: boolean;
-  summary: string;
-  highlights: string[];
-  stack: string[];
+  spans: Span[];
+  topics: Topic[];
+  work: WorkItem[];
 };
 
-export const roles: Role[] = [
+export const timeline = { start: 2013, end: 2027, ticks: [2013, 2017, 2021, 2025] };
+
+export const jobs: Job[] = [
+  {
+    id: 'hence',
+    title: 'Forward Deployed Engineer',
+    company: 'Hence Technologies',
+    context: 'London, remote from Accra. Consultancy',
+    period: 'Jun 2025 – Present',
+    spans: [{ start: 2025.42, end: null }],
+    topics: ['AI and data'],
+    work: [
+      {
+        id: 'working-with-clients',
+        title: 'Working with clients',
+        body: 'Hence builds AI and data systems for legal teams. I work directly with stakeholders in the United States, Europe and Africa, turn what they describe into requirements, and deliver the full-stack features and integrations behind it.',
+        tech: ['Palantir Foundry', 'TypeScript', 'React', 'Python'],
+      },
+      {
+        id: 'moving-a-live-app-between-foundry-stacks',
+        title: 'Moving a live app between Foundry stacks',
+        body: 'The Unruly Corporation needed its application moved to another Palantir Foundry stack. Frontend and backend had to point at the right runtime, OSDK versions had to agree, OAuth clients needed new configuration, and the application had to be wired back to the ontology.',
+        tech: ['Palantir Foundry', 'OSDK', 'OAuth', 'TypeScript', 'React'],
+      },
+      {
+        id: 'finding-root-causes',
+        title: 'Finding root causes',
+        body: 'When a pipeline or the shared data model misbehaves, I trace it to the source before touching it. I favour changes that can be rolled back.',
+        tech: ['Palantir Foundry', 'Data engineering'],
+      },
+    ],
+  },
   {
     id: 'umwalimu-sacco',
     title: 'Digital Factory Manager',
-    relationship: 'Permanent employment',
     company: 'UMWALIMU SACCO',
-    location: 'Kigali headquarters · Remote from Accra, Ghana',
-    period: 'Jun 2023 — Present',
-    isCurrent: true,
-    summary: 'Lead the team responsible for the design, delivery, integration, and production operation of digital banking and business solutions.',
-    highlights: [
-      'Led eKash / RNDPS integration using ISO 20022 and PostBridge integration using ISO 8583 for interoperability and ATM access.',
-      'Introduced Go for SMPP integration and use Kafka for account information synchronization, validations, and event-driven processing.',
-      'Directed online loan application delivery and the revamp of internet and mobile banking.',
-      'Led Educard integrations, MTN Escrow, school-fees and Dusangire Lunch collections, and Agency Banking.',
-      'Led IFRS 9 expected credit loss (ECL) automation.',
-      'Introduced Agile delivery, CI/CD, and containerization; mentor engineers in architecture, system design, and project execution.',
+    context: 'The savings and credit cooperative for Rwanda’s teachers. Kigali',
+    period: 'Jun 2023 – Dec 2026',
+    spans: [{ start: 2023.42, end: 2027 }],
+    topics: ['Payments', 'Leadership'],
+    work: [
+      {
+        id: 'instant-payments',
+        title: 'Instant payments',
+        body: 'eKash moves money between banks and mobile wallets in Rwanda. I led the work that connected the cooperative to it through the national payment system, using ISO 20022 messages. The hard part is never the happy path. Send a test transfer below and see.',
+        tech: ['C#', 'ASP.NET Core', 'ISO 20022', 'SQL Server'],
+        demo: 'payment',
+      },
+      {
+        id: 'atm-access',
+        title: 'ATM access',
+        body: 'Cards and cash machines speak an older language, ISO 8583. I led the PostBridge integration that lets members reach their accounts from an ATM.',
+        tech: ['C#', 'ISO 8583'],
+      },
+      {
+        id: 'loans-online',
+        title: 'Loans online',
+        body: 'I directed delivery of the online loan application, so a teacher can apply remotely.',
+        tech: ['C#', 'ASP.NET Core', 'SQL Server'],
+        link: { href: 'https://loan.umwalimusacco.rw:447/', label: 'Visit the loan site' },
+      },
+      {
+        id: 'provisioning-for-bad-loans',
+        title: 'Provisioning for bad loans',
+        body: 'IFRS 9 asks lenders to estimate losses before they happen. I led the automation of that expected credit loss calculation.',
+        tech: ['C#', 'SQL Server'],
+      },
+      {
+        id: 'school-fees-and-school-lunches',
+        title: 'School fees and school lunches',
+        body: 'Led integrations that collect school fees and Dusangire Lunch school-feeding contributions, joining the bank’s systems to MTN’s, including escrow deposits and liquidation.',
+        tech: ['C#', 'ASP.NET Core', 'SQL Server'],
+      },
+      {
+        id: 'events-and-text-messages',
+        title: 'Events and text messages',
+        body: 'I introduced Go for the SMPP connection that carries text messages, and Kafka to keep account information synchronized and validated between systems.',
+        tech: ['Go', 'SMPP', 'Kafka', 'Redis'],
+      },
+      {
+        id: 'how-the-team-ships',
+        title: 'How the team ships',
+        body: 'I brought in Agile delivery, CI/CD and containers, and mentored the engineers in architecture and system design.',
+        tech: ['Docker', 'GitHub Actions', 'Mentoring'],
+      },
     ],
-    stack: ['C#', 'ASP.NET Core', 'Go', 'Kafka', 'ISO 20022', 'ISO 8583', 'SMPP', 'SQL Server', 'Redis', 'Docker', 'GitHub Actions'],
-  },
-  {
-    id: 'hence',
-    title: 'Forward Deployed Engineer — Consultant',
-    relationship: 'Concurrent consultancy',
-    company: 'Hence Technologies Ltd.',
-    location: 'London, UK — Remote (Accra, Ghana)',
-    period: 'Jun 2025 — Present',
-    isCurrent: true,
-    summary: "Implement production AI and data solutions for Hence Legal, working directly with stakeholders across the United States, Europe, and Africa.",
-    highlights: [
-      'Translate complex client requirements into deployable workflows, integrations, and maintainable product capabilities.',
-    ],
-    stack: ['Palantir Foundry', 'OSDK', 'OAuth', 'TypeScript', 'React', 'Data Integration', 'Production AI'],
-  },
-  {
-    id: 'unruly',
-    title: 'Forward Deployed Engineer — Unruly Deployment',
-    relationship: 'Client deployment through Hence',
-    company: 'The Unruly Corporation',
-    location: 'Remote from Accra, Ghana',
-    period: 'During Hence consultancy',
-    isCurrent: false,
-    summary: 'Built and maintained data and AI workflows on Palantir Foundry while learning the platform.',
-    highlights: [
-      'Led root-cause investigations, solution design, implementation planning, and code reviews across Foundry pipelines and the shared data model, prioritizing reversible changes and production safety.',
-      'Conducted a Palantir Foundry stack migration, aligning frontend and backend runtime endpoints, OSDK dependencies, OAuth configuration, and ontology-backed application wiring.',
-    ],
-    stack: ['Palantir Foundry', 'OSDK', 'OAuth', 'TypeScript', 'React', 'Data Integration', 'Workflow Automation', 'Production AI'],
   },
   {
     id: 'credit-jambo',
-    title: 'Senior Software Developer Lead (Consultant)',
-    relationship: 'Concurrent fixed-term consultancy',
-    company: 'Credit Jambo Ltd.',
-    location: 'Musanze, Rwanda — Remote (Accra, Ghana)',
-    period: 'Nov 2025 — Jun 2026',
-    isCurrent: false,
-    summary:
-      'Led technical delivery for the Jambo360 platform, partnering closely with the CTO on architecture, code quality, and on-time milestone execution.',
-    highlights: [
-      'Led the technical development team, providing day-to-day guidance and oversight to drive execution against delivery milestones.',
-      'Guided software architecture and technical design decisions for the Jambo360 platform in collaboration with the CTO.',
-      'Established and enforced code quality practices through structured code reviews and engineering standards.',
-      'Coordinated technical planning and progress tracking to support timely milestone delivery across the engagement.',
+    title: 'Senior Software Developer Lead',
+    company: 'Credit Jambo',
+    context: 'Musanze, Rwanda, remote. Consultancy',
+    period: 'Nov 2025 – Jun 2026',
+    spans: [{ start: 2025.83, end: 2026.5 }],
+    topics: ['Payments', 'Leadership'],
+    work: [
+      {
+        id: 'architecture-of-jambo360',
+        title: 'Architecture of Jambo360',
+        body: 'Jambo360 is a digital-finance platform built as microservices. With the CTO, I worked out the service boundaries and the main design decisions.',
+        tech: ['Node.js', 'TypeScript', 'PostgreSQL', 'Docker', 'Microservices'],
+      },
+      {
+        id: 'standards-and-reviews',
+        title: 'Standards and reviews',
+        body: 'I introduced structured code reviews and shared engineering standards, then planned the work against delivery milestones with the team.',
+        tech: ['React', 'React Native', 'TypeScript', 'Mentoring'],
+      },
     ],
-    stack: ['Node.js', 'TypeScript', 'React', 'Tailwind', 'React Native', 'PostgreSQL', 'Docker', 'Microservices'],
   },
   {
     id: 'wiredin-lead',
-    title: 'Senior Software Developer (Team Lead)',
-    relationship: 'Primary employment',
-    company: 'WiredIn LTD',
-    location: 'Kigali, Rwanda',
-    period: 'Feb 2020 — Jun 2023',
-    isCurrent: false,
-    summary:
-      'Led delivery across international clients in Japan, the Netherlands, France, and Rwanda; owned requirements, design, implementation, and mentoring of junior developers.',
-    highlights: [
-      'Analyzed requirements, designed systems, and implemented robust solutions to meet project goals.',
-      'Contributed to architectural decisions and core business logic across projects.',
-      'Monitored projects, proactively identifying and resolving logic and coding issues.',
+    title: 'Senior Software Developer, Team Lead',
+    company: 'WiredIn',
+    context: 'Kigali. Client work in Rwanda, Europe, Japan and the US',
+    period: 'Feb 2020 – Jun 2023',
+    spans: [{ start: 2020.08, end: 2023.5 }],
+    topics: ['Payments', 'Leadership'],
+    work: [
+      {
+        id: 'leading-client-teams',
+        title: 'Leading client teams',
+        body: 'I ran delivery for several clients at once, from requirements to release, and caught design and business-logic problems in review. The assignments below ran through WiredIn during the same years.',
+        tech: ['Java', 'Spring Boot', 'Node.js', 'PHP', 'Yii2', 'React', 'AWS', 'Docker', 'Mentoring'],
+      },
+      {
+        id: 'irembopay',
+        title: 'IremboPay',
+        body: 'I contributed to the IremboPay payment gateway as part of the WiredIn team.',
+        tech: [],
+        link: { href: 'https://irembo.com/irembopay/', label: 'Visit IremboPay' },
+      },
     ],
-    stack: ['PHP', 'Yii2', 'Java', 'Spring Boot', 'Node.js', 'React', 'React Native', 'Android', 'AWS', 'Redis', 'PostgreSQL', 'MySQL', 'Docker'],
   },
   {
-  "id": "audacy",
-  "title": "Software Engineer — Audacy Deployment",
-  "company": "Audacy / Cardinal Peak partnership",
-  "period": "Sep 2020 — Oct 2021",
-  "summary": "Contributed to software delivery for Audacy through the WiredIn–Cardinal Peak partnership.",
-  "stack": [
-    "Node.js",
-    "AWS",
-    "PostgreSQL",
-    "Redis",
-    "Kubernetes",
-    "HLS"
-  ],
-  "relationship": "Client deployment through WiredIn",
-  "location": "Remote · United States",
-  "isCurrent": false,
-  "highlights": []
-},
-  {
-  "id": "amperwave",
-  "title": "Software Engineer — AmperWave Deployment",
-  "company": "AmperWave / Cardinal Peak partnership",
-  "period": "Nov 2021 — Sep 2022",
-  "summary": "Designed microservices for live audio streaming and ad serving; resolved production issues across modern services and legacy systems. Worked with Kafka, Confluent, and AWS MSK, MQ, SQS, and EKS.",
-  "stack": [
-    "PHP",
-    "React",
-    "Kafka",
-    "Confluent",
-    "HLS",
-    "AWS",
-    "Docker",
-    "Kubernetes"
-  ],
-  "relationship": "Client deployment through WiredIn",
-  "location": "Remote · United States",
-  "isCurrent": false,
-  "highlights": []
-},
-  {
-  "id": "energiepartners",
-  "title": "Software Engineer — EnergiePartners Deployment",
-  "company": "EnergiePartners",
-  "period": "Feb 2020 — Aug 2020; Oct 2022 — Jun 2023",
-  "summary": "Delivered software engineering work across two assignments for a Netherlands-based client while employed by WiredIn.",
-  "stack": [
-    "Java",
-    "Android",
-    "Python",
-    "Django"
-  ],
-  "relationship": "Client deployment through WiredIn",
-  "location": "Remote · Netherlands",
-  "isCurrent": false,
-  "highlights": []
-},
-  {
-    id: 'wiredin-academy',
-    title: 'Programming Trainer',
-    relationship: 'Part-time alongside WiredIn employment',
-    company: 'WiredIn Academy',
-    location: 'Kigali, Rwanda',
-    period: 'Nov 2022 — Jun 2023',
-    isCurrent: false,
-    summary:
-      "Trained students on programming fundamentals through advanced concepts as part of WiredIn Academy's programming curriculum.",
-    highlights: [
-      'Helped students understand fundamental programming concepts using Python.',
-      'Facilitated pair-programming exercises with hands-on experience on real-world projects.',
+    id: 'us-streaming',
+    title: 'Software Engineer, US audio streaming',
+    company: 'Audacy and AmperWave',
+    context: 'Through WiredIn and Cardinal Peak. Remote',
+    period: 'Sep 2020 – Sep 2022',
+    spans: [{ start: 2020.67, end: 2022.75 }],
+    topics: ['Streaming'],
+    work: [
+      {
+        id: 'live-audio-at-audacy',
+        title: 'Live audio at Audacy',
+        body: 'For the first year I built microservices that deliver live radio over HTTP Live Streaming, where audio travels as a sequence of small files.',
+        tech: ['Node.js', 'AWS', 'Kubernetes', 'Redis', 'PostgreSQL', 'HLS'],
+      },
+      {
+        id: 'ads-at-amperwave',
+        title: 'Ads at AmperWave',
+        body: 'Then I moved to ad serving: extending older ad systems, adding ad features to the web player, and debugging production across new services and legacy code.',
+        tech: ['PHP', 'React', 'Kafka', 'AWS', 'Docker', 'Kubernetes', 'HLS'],
+      },
     ],
-    stack: ['Python', 'Pair Programming', 'Curriculum Design'],
   },
   {
-    id: 'ali-mentor',
-    title: 'Technical Mentor (Part-time)',
-    relationship: 'Concurrent consultancy',
-    company: 'African Leadership International Limited',
-    location: 'Cybercity, Mauritius',
-    period: 'Nov 2022',
-    isCurrent: false,
-    summary:
-      "Mentored Tech Career Catalyst (TCC) participants as part of The Room's Global Tech Expert team, contributing to the growth of Africa's upcoming tech talent.",
-    highlights: [
-      'Conducted mock interviews with TCC participants, covering both technical and behavioral questions.',
-      'Reviewed resumes and provided actionable feedback to improve job application success.',
+    id: 'energiepartners',
+    title: 'Software Engineer',
+    company: 'EnergiePartners',
+    context: 'Through WiredIn. Netherlands, remote',
+    period: '2020, then 2022 – 2023',
+    spans: [{ start: 2020.08, end: 2020.67 }, { start: 2022.75, end: 2023.5 }],
+    topics: [],
+    work: [
+      {
+        id: 'two-assignments-one-client',
+        title: 'Two assignments, one client',
+        body: 'A seven-month first assignment in 2020, and a return in October 2022. I worked on the Android app and its backend with the Dutch product team.',
+        tech: ['Java', 'Android', 'Python', 'Django'],
+      },
     ],
-    stack: ['Mentorship', 'Interview Coaching', 'Resume Review'],
   },
   {
     id: 'algorithm-consultant',
-    title: 'Software Engineer Consultant',
-    relationship: 'Concurrent consultancy',
+    title: 'Data and systems consultant',
     company: 'Algorithm Inc.',
-    location: 'Kigali, Rwanda',
-    period: 'Feb 2020 — Mar 2023',
-    isCurrent: false,
-    summary:
-      'Supported product performance, data operations, and integrations across VSDC, POS, and ERP systems; contributed to international deployments and data warehouse operations as DBA Consultant and CTO Assistant.',
-    highlights: [
-      'Contributed to a healthcare connectivity solution linking pharmacies, insurance, and hospitals/clinics.',
-      'Improved performance for VSDC, POS, and ERP systems integrated with the Rwanda Revenue Authority (RRA).',
-      'Played a significant role in the export of Electronic Billing Machines (EBM) to Ghana, supporting submissions to the Ghana Revenue Authority (GRA).',
-      'Executed ETL operations for the Ishyiga Data Warehouse.',
-      'Implemented automated database backups with Amazon S3 integration for security and recovery.',
-      'Supported integrity and performance via daily backups, migrations, and monitoring.',
+    context: 'Kigali, remote. Consultancy',
+    period: 'Feb 2020 – Mar 2023',
+    spans: [{ start: 2020.08, end: 2023.25 }],
+    topics: ['AI and data', 'Payments'],
+    work: [
+      {
+        id: 'tax-receipts-rwanda-to-ghana',
+        title: 'Tax receipts, Rwanda to Ghana',
+        body: 'Shops in Rwanda report sales to the tax authority through electronic billing machines. I improved the systems behind them and helped prepare their introduction in Ghana with the Ghana Revenue Authority.',
+        tech: ['Java', 'PHP', 'MySQL'],
+      },
+      {
+        id: 'the-data-warehouse',
+        title: 'The data warehouse',
+        body: 'I ran ETL for the Ishyiga Data Warehouse, automated database backups to Amazon S3, and handled migrations and monitoring.',
+        tech: ['Python', 'MySQL', 'AWS', 'Data engineering'],
+      },
+      {
+        id: 'connecting-healthcare',
+        title: 'Connecting healthcare',
+        body: 'I contributed to a system linking pharmacies, insurers and hospitals.',
+        tech: ['Java', 'PHP'],
+      },
     ],
-    stack: ['PHP', 'Java', 'Python', 'MySQL', 'Apache Derby', 'AWS'],
+  },
+  {
+    id: 'trainer-mentor',
+    title: 'Trainer and mentor',
+    company: 'WiredIn Academy and African Leadership International',
+    context: 'Part-time, alongside WiredIn',
+    period: 'Nov 2022 – Jun 2023',
+    spans: [{ start: 2022.83, end: 2023.5 }],
+    topics: ['Leadership'],
+    work: [
+      {
+        id: 'teaching-python',
+        title: 'Teaching Python',
+        body: 'Beginners learned by pairing on real exercises, and by debugging together.',
+        tech: ['Python', 'Mentoring'],
+      },
+      {
+        id: 'interview-practice',
+        title: 'Interview practice',
+        body: 'I ran mock technical and behavioural interviews for the Tech Career Catalyst program and reviewed CVs.',
+        tech: ['Mentoring'],
+      },
+    ],
   },
   {
     id: 'rexvirt',
-    title: 'Software Engineer (Professional Intern)',
-    relationship: 'ABE Initiative internship · WiredIn partner placement',
-    company: 'Rexvirt Communications Inc.',
-    location: 'Tokyo, Japan',
-    period: 'Sep 2019 — Jan 2020',
-    isCurrent: false,
-    summary:
-      'Developed an IoT solution across web, mobile, and REST APIs, including supporting hardware artifacts within a Japanese business environment.',
-    highlights: [
-      'Built web/mobile applications and RESTful APIs for the IoT solution.',
-      'Used Yii Framework, Arduino, and React Native regularly in development.',
-      'Designed PCB and 3D-printed enclosures using KiCad and Fusion 360.',
+    title: 'Engineer, professional internship',
+    company: 'Rexvirt Communications',
+    context: 'Tokyo, through Japan’s ABE Initiative',
+    period: 'Sep 2019 – Jan 2020',
+    spans: [{ start: 2019.67, end: 2020.08 }],
+    topics: ['Hardware'],
+    work: [
+      {
+        id: 'the-device',
+        title: 'The device',
+        body: 'I designed the circuit board in KiCad and a 3D-printed case in Fusion 360, around an Arduino.',
+        tech: ['Arduino', 'KiCad', 'IoT'],
+      },
+      {
+        id: 'the-software',
+        title: 'The software',
+        body: 'Then I wrote the web app, mobile app and REST API that talk to it.',
+        tech: ['PHP', 'Yii2', 'React Native', 'Android', 'AWS', 'MySQL', 'IoT'],
+      },
     ],
-    stack: ['PHP', 'Yii2', 'React Native', 'Android', 'AWS', 'Arduino', 'Fusion 360', 'KiCad', 'MySQL'],
   },
   {
     id: 'wiredin-developer',
     title: 'Software Developer',
-    relationship: 'Employment',
-    company: 'WiredIn LTD',
-    location: 'Kigali, Rwanda',
-    period: 'Oct 2015 — Aug 2017',
-    isCurrent: false,
-    summary:
-      'Worked as a bridge engineer for Japanese clients, translating requirements and coordinating delivery, quality assurance, and communication across Rwanda and Japan.',
-    highlights: [
-      'Coordinated design and implementation with project managers across cross-border teams.',
-      'Collaborated remotely with teams in Japan on application design and quality assurance.',
-      'Engaged local clients in Rwanda to gather feedback throughout the project lifecycle.',
+    company: 'WiredIn',
+    context: 'Kigali, with clients in Japan',
+    period: 'Oct 2015 – Aug 2017',
+    spans: [{ start: 2015.75, end: 2017.67 }],
+    topics: [],
+    work: [
+      {
+        id: 'bridge-engineer',
+        title: 'Bridge engineer',
+        body: 'My job was to make sure a request from a Japanese client and the code written in Kigali meant the same thing. I also built the backends and mobile apps.',
+        tech: ['PHP', 'Yii2', 'Ionic', 'Angular', 'AWS', 'PostgreSQL', 'MySQL', 'Redis', 'Docker'],
+      },
     ],
-    stack: ['PHP', 'Yii2', 'Ionic 2', 'Angular', 'AWS', 'Redis', 'PostgreSQL', 'MySQL', 'Docker'],
   },
   {
-    id: 'algorithm-support',
-    title: 'Software Support Manager',
-    relationship: 'Employment · Team of 10',
+    id: 'algorithm-early',
+    title: 'Support Manager, first a Junior Developer',
     company: 'Algorithm Inc.',
-    location: 'Kigali, Rwanda',
-    period: 'Jan 2015 — Sep 2015',
-    isCurrent: false,
-    summary:
-      'Led ten support specialists across client organizations, coordinating assignments, escalations, service quality, and client communication. Automated support workflows and built a bug-reporting tool.',
-    highlights: [
-      'Identified, reported, and rectified QA issues to maintain high service standards.',
-      'Facilitated training courses for new employees and users.',
-      'Built a Bug Reporting Tool to streamline feedback collection.',
-      'Provided advanced troubleshooting on complex technical issues.',
-      'Analyzed reports and surveys, designing new features based on client feedback.',
+    context: 'Kigali',
+    period: 'May 2013 – Sep 2015',
+    spans: [{ start: 2013.33, end: 2015.75 }],
+    topics: ['Leadership'],
+    work: [
+      {
+        id: 'leading-support',
+        title: 'Leading support',
+        body: 'I led ten specialists placed with different clients. I also built a bug-reporting tool to log, route and track issues.',
+        tech: ['PHP', 'Java', 'MySQL'],
+      },
+      {
+        id: 'predicting-stock-outs',
+        title: 'Predicting stock-outs',
+        body: 'My first job: features in Ishyiga that warn a business before it runs out, and forecast what to buy.',
+        tech: ['Java', 'MySQL'],
+      },
     ],
-    stack: ['PHP', 'Java', 'MySQL', 'Apache Derby'],
-  },
-  {
-    id: 'algorithm-junior',
-    title: 'Junior Software Developer',
-    relationship: 'Employment',
-    company: 'Algorithm Inc.',
-    location: 'Kigali, Rwanda',
-    period: 'May 2013 — Dec 2014',
-    isCurrent: false,
-    summary:
-      'Contributed to Ishyiga inventory optimization, including stockout management and purchase forecasting, alongside business and clinic-management software.',
-    highlights: [
-      'Reported performance issues to senior developers for prompt resolution.',
-      'Conducted thorough testing and documented system resolutions.',
-      'Collaborated with senior team members to troubleshoot common issues.',
-    ],
-    stack: ['PHP', 'Java', 'MySQL', 'Apache Derby'],
   },
 ];
-
-export const currentRoles = roles.filter((role) => role.isCurrent);
-export const pastRoles = roles.filter((role) => !role.isCurrent);

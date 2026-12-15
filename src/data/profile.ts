@@ -1,42 +1,17 @@
-export type ProfileStat = {
-  value: string;
-  label: string;
-};
-
-export type SocialLink = {
-  label: string;
-  href: string;
-  icon: 'github' | 'linkedin' | 'mail' | 'external';
-};
-
 export const profile = {
   name: 'Marius Ngaboyamahina',
-  shortName: 'Marius Ngaboyamahina',
-  headline: 'Senior Software & Forward Deployed Engineer',
+  headline: 'Software Engineer & Technical Lead',
+  focus: 'Data & AI Engineering',
   tagline:
-    'I build financial systems, payment integrations, and AI-powered workflows that teams can run in production. 13+ years connecting hands-on engineering with technical leadership across Africa, Europe, Japan, and the United States.',
-  location: 'Accra, Ghana',
-  workingStatus: 'Working globally',
-  availabilityBadge: 'Financial systems · Data · AI',
-
+    'From instant payments for Rwanda’s teachers to AI workflows for legal teams: I design it, build it with a team, and keep it running.',
+  location: 'Accra, Ghana. Working globally.',
   email: 'ngabomarius@gmail.com',
-  phone: '+233 598 101 745',
-
-  summary: [
-    'Senior Software & Forward Deployed Engineer with over a decade of international experience translating complex business challenges into reliable backend and full-stack solutions that address practical business needs.',
-    'Proven track record in architecting highly available financial platforms, secure payment integrations, and distributed systems. Combines data engineering pipelines with production-grade AI solutions built on Palantir Foundry.',
-    'A collaborative technical leader passionate about mentoring engineers and sharing knowledge, bringing hands-on engineering judgment and client-facing delivery experience across Africa, Europe, Japan, and the United States.',
+  github: 'https://github.com/Ntezi',
+  linkedin: 'https://www.linkedin.com/in/ntezi',
+  resume: '/assets/marius-ngaboyamahina-resume.pdf',
+  about: [
+    'Most of my work sits where a software mistake costs somebody money: a transfer that might have gone through twice, a loan that was provisioned wrongly, a school that is still waiting for its fees.',
+    'I started in Kigali in 2013, on stock and clinic software, and by 2015 was leading a ten-person support team. A master’s in Kobe and an internship in Tokyo followed, where I designed a circuit board as well as the app that talked to it. After that came live audio streaming for US radio, then digital banking for Rwanda’s teachers.',
+    'Today I’m a forward deployed engineer, based in Accra. I sit with a client’s team, find out where the work gets stuck, and build the data and AI workflows that unblock it.',
   ],
-  focusAreas: ['Financial Systems', 'Payment Interoperability', 'Production AI', 'Distributed Systems', 'Engineering Leadership'],
-  stats: [
-    { value: '13+', label: 'Years in software' },
-    { value: '4', label: 'Continents of delivery' },
-  ] as ProfileStat[],
-
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/Ntezi', icon: 'github' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/ntezi', icon: 'linkedin' },
-  ] as SocialLink[],
 } as const;
-
-export type Profile = typeof profile;
